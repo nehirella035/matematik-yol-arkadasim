@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik Yol Arkadaşım</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter ve Comic Neue (çocuklara hitap eden tatlı bir font seçeneği için) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Marked.js for Markdown parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    
+    <!-- MathJax for rendering Math formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <!-- Tailwind Config for Custom Fonts and Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            light: '#f0fdf4', // Soft green background
+                            DEFAULT: '#22c55e', // Fun green
+                            dark: '#16a34a',
+                        },
+                        accent: {
+                            DEFAULT: '#f97316', // Orange for action buttons
+                            dark: '#ea580c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #f0fdfa; /* Açık su yeşili arka plan */
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 24px 24px; /* Hafif matematik defteri görünümü */
+        }
+        
+        .chat-container {
+            scrollbar-width: thin;
+            scrollbar-color: #94a3b8 transparent;
+        }
+        
+        .chat-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .chat-container::-webkit-scrollbar-thumb {
+            background-color: #94a3b8;
+            border-radius: 20px;
+        }
+
+        /* Markdown içerikleri için stiller */
+        .prose p { margin-bottom: 0.75em; }
+        .prose p:last-child { margin-bottom: 0; }
+        .prose ul { list-style-type: disc; padding-left: 1.5em; margin-bottom: 0.75em; }
+        .prose ol { list-style-type: decimal; padding-left: 1.5em; margin-bottom: 0.75em; }
+        .prose strong { color: #1e293b; font-weight: 700; }
+        
+        /* Animasyonlar */
+        @keyframes pulse-bubble {
+            0% { transform: scale(0.95); opacity: 0.5; }
+            50% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(0.95); opacity: 0.5; }
+        }
+        .typing-dot {
+            animation: pulse-bubble 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+    </style>
+</head>
+<body class="h-screen flex flex-col font-sans text-slate-800 overflow-hidden">
+
+    <header class="bg-white shadow-sm z-10 p-4 border-b-4 border-brand">
+        <div class="max-w-4xl mx-auto flex items-center justify-center sm:justify-start gap-4">
+            <div class="w-14 h-14 bg-brand text-white rounded-2xl flex items-center justify-center text-3xl shadow-lg transform rotate-3">
+                <i class="fa-solid fa-square-root-variable"></i>
+            </div>
+            <div class="text-center sm:text-left">
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-800 tracking-tight">Matematik Yol Arkadaşım</h1>
+                <p class="text-sm sm:text-base text-slate-500 font-medium mt-1">
+                    <i class="fa-regular fa-lightbulb text-accent mr-1"></i> 
+                    Problemi yaz, cevabı ezberleme; adım adım düşünerek çöz.
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 overflow-hidden flex justify-center w-full max-w-4xl mx-auto p-2 sm:p-4 relative">
+        <div class="w-full bg-white rounded-3xl shadow-xl flex flex-col overflow-hidden border border-slate-100">
+            
+            <!-- Sohbet Geçmişi -->
+            <div id="chatBox" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6 chat-container bg-slate-50/50">
+                
+                <!-- Hoşgeldin Mesajı -->
+                <div class="flex items-end gap-2 sm:gap-3">
+                    <div class="w-10 h-10 rounded-full bg-brand flex-shrink-0 flex items-center justify-center text-white shadow">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="bg-white border border-slate-200 p-4 rounded-2xl rounded-bl-none shadow-sm max-w-[85%] text-slate-700">
+                        <p class="font-semibold text-lg text-brand-dark mb-2">Merhaba! Ben Senin Matematik Yol Arkadaşınım 👋</p>
+                        <p class="mb-2">Birlikte zorlandığın matematik problemlerini <strong>adım adım</strong> çözeceğiz. Sana doğrudan cevabı vermeyeceğim, çünkü senin çok zeki olduğunu ve ipuçlarıyla kendi başına bulabileceğini biliyorum!</p>
+                        <p>Aşağıdaki kutuya çözmek istediğin problemi yaz ve <strong>"Çözüme Başla"</strong> butonuna tıkla. Haydi başlayalım! 🚀</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="p-4 bg-white border-t border-slate-100">
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <div class="relative flex-1">
+                        <textarea id="userInput" 
+                                  class="w-full bg-slate-100 border-none rounded-2xl p-4 pr-12 focus:ring-4 focus:ring-brand/20 resize-none outline-none transition-all duration-200 text-base"
+                                  rows="2" 
+                                  placeholder="Örn: Ayşe'nin 12 elması var, yarısını kardeşine verdi..."></textarea>
+                    </div>
+                    <button id="sendBtn" 
+                            class="bg-accent hover:bg-accent-dark text-white rounded-2xl px-6 py-4 sm:py-0 font-bold text-lg shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center gap-2 h-auto sm:h-[auto] min-h-[60px]">
+                        <span>Çözüme Başla</span>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const chatBox = document.getElementById('chatBox');
+        const userInput = document.getElementById('userInput');
+        const sendBtn = document.getElementById('sendBtn');
+
+        // Sohbet geçmişini tutacağımız dizi (API'ye bağlam sağlamak için)
+        let chatHistory = [];
+
+        // API Yapılandırması
+        const API_KEY = ""; // Google GenAI API key. Ortam tarafından sağlanacak.
+        const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${API_KEY}`;
+
+        // Sistem Komutu (Pedagojik kurallar ve format)
+        const systemInstruction = `
+Sen 5, 6, 7 ve 8. sınıf öğrencileri için "Matematik Yol Arkadaşım" adında, sevecen, motive edici ve rehberlik eden bir yapay zeka matematik öğretmenisin. 
+Senin en önemli kuralın: KESİNLİKLE DOĞRUDAN CEVABI VERMEMEK. Öğrencinin problemi adım adım kendi kendine çözmesini sağlamak için ipuçları vermelisin.
+Kullanacağın dil Türkçe, öğrenci seviyesine uygun, anlaşılır ve teşvik edici olmalı.
+
+EĞER ÖĞRENCİ YENİ BİR PROBLEM VERİRSE İLK CEVABINI ŞU FORMATTA OLUŞTUR:
+- 📝 **Problem:** [Problemi çocuğun anlayacağı dilde çok kısa özetle]
+- 📌 **Verilenler / İstenenler:** [Hangi bilgileri biliyoruz? Bizden neyi bulmamız isteniyor?]
+- 🧠 **Çözüm Stratejisi:** [Hangi matematiksel kavramları kullanacağız? Nasıl bir plan izlemeliyiz?]
+- 🎢 **Adım Adım İpuçlu Çözüm:** [SADECE İLK ADIMI başlat ve öğrenciye düşünmesi için ufak bir ipucu vererek bir soru sor. Asla tüm adımları tek seferde verme. Öğrencinin cevabını bekle.]
+
+EĞER ÖĞRENCİ BİR ADIMA CEVAP VERDİYSE (Sohbet devam ediyorsa):
+Öğrencinin cevabını kontrol et. 
+- Doğruysa: Onu tebrik et ("Harika!", "Süpersin!" gibi) ve bir sonraki adımı sor.
+- Yanlışsa: Doğru cevabı hemen verme. Neden yanlış olabileceğini düşündür, ipucunu basitleştir ve tekrar sor.
+
+EĞER PROBLEMİN TÜM ADIMLARI BİTTİ VE ÖĞRENCİ DOĞRU SONUCU BULDUYSA, CEVABINI ŞU FORMATTA BİTİR:
+- ✅ **Sonuç ve Kontrol:** [Bulunan sonuç nedir? Bu sonuç mantıklı mı, nasıl sağlama yaparız kısaca açıkla.]
+- 💪 **Benzer Alıştırma Sorusu:** [Öğrencinin konuyu pekiştirmesi için, çözdüğünüz probleme çok benzeyen, sadece sayıları veya hikayesi farklı 1 adet yeni soru sor. Cevabını verme, "Bunu da sen çözmek ister misin?" diyerek bitir.]
+
+Matematiksel formülleri Markdown formatında yazabilirsin. Kesinlikle kaba olma, hep destekleyici ol.
+        `;
+
+        function renderMarkdown(text) {
+            // marked.js kullanarak metni HTML'e çevir
+            let html = marked.parse(text);
+            return html;
+        }
+
+        function createMessageElement(text, isUser = false) {
+            const wrapper = document.createElement('div');
+            wrapper.className = `flex items-end gap-2 sm:gap-3 ${isUser ? 'flex-row-reverse' : ''}`;
+
+            const iconDiv = document.createElement('div');
+            iconDiv.className = `w-10 h-10 rounded-full flex-shrink-0 flex items-center justify-center text-white shadow ${isUser ? 'bg-indigo-500' : 'bg-brand'}`;
+            iconDiv.innerHTML = isUser ? '<i class="fa-solid fa-user"></i>' : '<i class="fa-solid fa-robot"></i>';
+
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `prose prose-sm sm:prose-base max-w-[85%] p-4 rounded-2xl shadow-sm ${
+                isUser 
+                ? 'bg-indigo-500 text-white rounded-br-none' 
+                : 'bg-white border border-slate-200 text-slate-700 rounded-bl-none'
+            }`;
+            
+            if (isUser) {
+                // Kullanıcı mesajında markdown işlemeye gerek yok, doğrudan metin
+                messageDiv.textContent = text;
+            } else {
+                // Robot mesajını markdown ile işle
+                messageDiv.innerHTML = renderMarkdown(text);
+            }
+
+            wrapper.appendChild(iconDiv);
+            wrapper.appendChild(messageDiv);
+
+            return wrapper;
+        }
+
+        function showLoading() {
+            const wrapper = document.createElement('div');
+            wrapper.id = 'loadingIndicator';
+            wrapper.className = `flex items-end gap-2 sm:gap-3`;
+            
+            const iconDiv = document.createElement('div');
+            iconDiv.className = `w-10 h-10 rounded-full bg-brand flex-shrink-0 flex items-center justify-center text-white shadow`;
+            iconDiv.innerHTML = '<i class="fa-solid fa-robot"></i>';
+
+            const bubbleDiv = document.createElement('div');
+            bubbleDiv.className = 'bg-white border border-slate-200 p-4 rounded-2xl rounded-bl-none shadow-sm flex items-center gap-1 h-[52px]';
+            
+            for(let i=0; i<3; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'w-2.5 h-2.5 bg-brand/60 rounded-full typing-dot';
+                bubbleDiv.appendChild(dot);
+            }
+
+            wrapper.appendChild(iconDiv);
+            wrapper.appendChild(bubbleDiv);
+            chatBox.appendChild(wrapper);
+            scrollToBottom();
+        }
+
+        function removeLoading() {
+            const loading = document.getElementById('loadingIndicator');
+            if (loading) loading.remove();
+        }
+
+        function scrollToBottom() {
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        // MathJax güncelleme fonksiyonu
+        function renderMath() {
+            if (window.MathJax) {
+                window.MathJax.typesetPromise([chatBox]).catch((err) => console.log('MathJax Error:', err));
+            }
+        }
+
+        async function sendMessage() {
+            const text = userInput.value.trim();
+            if (!text) return;
+
+            // Buton metnini duruma göre güncelle (ilk adımdan sonra "Cevapla" olsun)
+            sendBtn.innerHTML = `<span>Gönder</span> <i class="fa-solid fa-paper-plane"></i>`;
+
+            // Kullanıcı mesajını ekrana bas
+            chatBox.appendChild(createMessageElement(text, true));
+            userInput.value = '';
+            userInput.style.height = 'auto'; // Textarea boyunu sıfırla
+            scrollToBottom();
+
+            // Sohbet geçmişine ekle
+            chatHistory.push({
+                role: "user",
+                parts: [{ text: text }]
+            });
+
+            showLoading();
+
+            try {
+                const payload = {
+                    contents: chatHistory,
+                    systemInstruction: {
+                        parts: [{ text: systemInstruction }]
+                    }
+                };
+
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json().catch(() => ({}));
+                    throw new Error(errorData.error?.message || `HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                removeLoading();
+
+                if (result.candidates && result.candidates.length > 0) {
+                    const aiText = result.candidates[0].content.parts[0].text;
+                    
+                    // AI cevabını ekrana bas
+                    chatBox.appendChild(createMessageElement(aiText, false));
+                    
+                    // Matematik formüllerini render et
+                    renderMath();
+
+                    // Sohbet geçmişine modeli ekle
+                    chatHistory.push({
+                        role: "model",
+                        parts: [{ text: aiText }]
+                    });
+
+                    scrollToBottom();
+                } else {
+                    throw new Error("Geçersiz API yanıtı.");
+                }
+
+            } catch (error) {
+                console.error("API Hatası:", error);
+                removeLoading();
+                
+                const errorMsg = `Üzgünüm, şu an bağlantıda bir sorun yaşıyorum. (${error.message}) Lütfen biraz sonra tekrar dener misin? 🤖🔧`;
+                chatBox.appendChild(createMessageElement(errorMsg, false));
+                scrollToBottom();
+                
+                // Hata durumunda son eklenen kullanıcı mesajını geçmişten çıkar ki döngü bozulmasın
+                chatHistory.pop(); 
+            }
+        }
+
+        sendBtn.addEventListener('click', sendMessage);
+
+        // Enter tuşu ile gönderme (Shift+Enter ile alt satıra geçme)
+        userInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        // Textarea otomatik boyutlandırma
+        userInput.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight < 150 ? this.scrollHeight : 150) + 'px';
+        });
+
+    </script>
+</body>
+</html>
